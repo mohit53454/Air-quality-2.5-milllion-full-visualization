@@ -1,0 +1,13 @@
+pandas==2.3.3        # dataframes -> all notebooks
+numpy==2.4.6         # vectorised maths, AQI band lookup
+pyarrow==19.0.1      # Parquet engine used by pandas.to_parquet
+polars==1.44.2       # installed for the pandas/Polars benchmark, unused in the pipeline
+ipykernel==6.31.0    # lets VS Code / Jupyter run the .ipynb files
+matplotlib==3.11.2   # all EDA figures
+seaborn==0.13.2      # heatmaps / themed charts
+scikit-learn==1.9.1  # HistGradientBoosting + metrics
+statsmodels==0.15.0  # SARIMAX baseline - why: classical time-series comparison
+nbconvert==7.16.6    # headless notebook execution (used once to verify the pipeline)
+nbclient==0.10.2
+nbformat==5.10.4
+joblib==1.5.3        # saves the trained model to models/

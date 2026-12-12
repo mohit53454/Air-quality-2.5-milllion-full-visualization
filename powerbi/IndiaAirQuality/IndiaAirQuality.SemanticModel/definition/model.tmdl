@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["fact_city_day", "fact_station_day", "dim_city", "dim_date"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_city_day
+ref table fact_station_day
+ref table dim_city
+ref table dim_date
+ref table DateTableTemplate_a956f724-c20e-46a0-a3e7-9b17183d5e19
+ref table LocalDateTable_50f7cbd9-0b32-4ee9-9cb8-0fa338032d7f
+ref table LocalDateTable_d5ff6945-ac0d-485c-80e1-dbc6bfa7051b
+

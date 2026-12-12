@@ -1,0 +1,124 @@
+table fact_station_day
+	lineageTag: 2c26c5c0-e0cf-4c70-85a2-859ba9093d45
+
+	column StationId
+		dataType: string
+		lineageTag: 0ed4bf06-fd94-4694-9761-45ccfc37a27b
+		summarizeBy: none
+		sourceColumn: StationId
+
+	column StationName
+		dataType: string
+		lineageTag: 09fdd626-0728-482c-9ea6-5b5f25b94105
+		summarizeBy: none
+		sourceColumn: StationName
+
+	column City
+		dataType: string
+		lineageTag: 33e50a47-75d5-4198-85cc-1de5a6c2cae3
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 4345fd4a-1c06-43a9-8833-aca64d03a68a
+		summarizeBy: none
+		sourceColumn: State
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d02430c2-5bac-4817-b4ba-a175955a8f8b
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PM2.5'
+		dataType: double
+		lineageTag: f726922c-8e32-4a33-b2ed-348a1684f8a2
+		summarizeBy: sum
+		sourceColumn: PM2.5
+
+	column PM10
+		dataType: double
+		lineageTag: 62c612e1-d8c4-4ee0-944c-ff3194134904
+		summarizeBy: sum
+		sourceColumn: PM10
+
+	column NO
+		dataType: double
+		lineageTag: 5e4bdc49-4f9e-4f35-9548-dd2264194d75
+		summarizeBy: sum
+		sourceColumn: NO
+
+	column NO2
+		dataType: double
+		lineageTag: 068f4541-1b9c-4c78-9e8b-068037855c0f
+		summarizeBy: sum
+		sourceColumn: NO2
+
+	column NOx
+		dataType: double
+		lineageTag: 3a92bc2f-0931-4f70-bb06-0b4ab4a8243e
+		summarizeBy: sum
+		sourceColumn: NOx
+
+	column NH3
+		dataType: double
+		lineageTag: f32a85c8-4c87-4d66-8bd3-71c0c8238823
+		summarizeBy: sum
+		sourceColumn: NH3
+
+	column CO
+		dataType: double
+		lineageTag: b80e586a-6add-4e92-97fa-0382c8344dae
+		summarizeBy: sum
+		sourceColumn: CO
+
+	column SO2
+		dataType: double
+		lineageTag: 11d949fa-b84c-47c3-80fa-e8a04dc05897
+		summarizeBy: sum
+		sourceColumn: SO2
+
+	column O3
+		dataType: double
+		lineageTag: b416976e-8bd5-431d-9dc3-e77c5bf476e8
+		summarizeBy: sum
+		sourceColumn: O3
+
+	column Benzene
+		dataType: double
+		lineageTag: 31dffa70-b2c4-467c-9680-e3e5f8f5d155
+		summarizeBy: sum
+		sourceColumn: Benzene
+
+	column Toluene
+		dataType: double
+		lineageTag: d8e286ae-8a4d-4dbe-a26b-dd0b96d64a71
+		summarizeBy: sum
+		sourceColumn: Toluene
+
+	column Xylene
+		dataType: double
+		lineageTag: f021f699-8d4f-4432-a8fa-a958ac7ebc83
+		summarizeBy: sum
+		sourceColumn: Xylene
+
+	column AQI
+		dataType: double
+		lineageTag: f9e7f8d1-3e5d-4909-80a4-c304cb61d5a9
+		summarizeBy: sum
+		sourceColumn: AQI
+
+	partition fact_station_day = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mohit\OneDrive\Documents\bsc data scince\project\full data analysis\data\gold\fact_station_day.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"StationId", type text}, {"StationName", type text}, {"City", type text}, {"State", type text}, {"date", type date}, {"PM2.5", type number}, {"PM10", type number}, {"NO", type number}, {"NO2", type number}, {"NOx", type number}, {"NH3", type number}, {"CO", type number}, {"SO2", type number}, {"O3", type number}, {"Benzene", type number}, {"Toluene", type number}, {"Xylene", type number}, {"AQI", type number}})
+				in
+				    Typed
+

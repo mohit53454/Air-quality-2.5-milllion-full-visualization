@@ -1,0 +1,26 @@
+relationship fact_city_day_dim_city
+	fromColumn: fact_city_day.City
+	toColumn: dim_city.City
+
+relationship fact_city_day_dim_date
+	fromColumn: fact_city_day.date
+	toColumn: dim_date.date
+
+relationship fact_station_day_dim_city
+	fromColumn: fact_station_day.City
+	toColumn: dim_city.City
+
+relationship fact_station_day_dim_date
+	fromColumn: fact_station_day.date
+	toColumn: dim_date.date
+
+relationship b8382169-e0da-4699-8ac9-5c6eef0b0bbd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_city.first_date
+	toColumn: LocalDateTable_50f7cbd9-0b32-4ee9-9cb8-0fa338032d7f.Date
+
+relationship c24b2196-ef8b-4a48-99b9-83e8019b45d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_city.last_date
+	toColumn: LocalDateTable_d5ff6945-ac0d-485c-80e1-dbc6bfa7051b.Date
+

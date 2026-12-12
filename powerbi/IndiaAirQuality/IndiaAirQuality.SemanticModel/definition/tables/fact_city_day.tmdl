@@ -1,0 +1,160 @@
+table fact_city_day
+	lineageTag: c4e05e58-16e9-4583-b579-03a98fa6116d
+
+	measure 'Avg AQI' = AVERAGE('fact_city_day'[AQI])
+		formatString: 0.0
+		lineageTag: 5e4d0d2b-f48b-4912-b8d9-8b70a390f17b
+
+	measure 'Avg PM2.5' = AVERAGE('fact_city_day'[PM2.5])
+		formatString: 0.0
+		lineageTag: d842a45a-2dbe-4872-b45b-c61eb27d471d
+
+	measure 'City Days' = COUNTROWS('fact_city_day')
+		formatString: #,##0
+		lineageTag: 3f4dcd69-d134-455a-a6e9-b3d4fb5015ad
+
+	measure 'Unhealthy Days' = CALCULATE(COUNTROWS('fact_city_day'), 'fact_city_day'[AQI] > 100)
+		formatString: #,##0
+		lineageTag: d3101e31-a416-4eea-9c47-ff3c03b0e103
+
+	measure '% Unhealthy' = DIVIDE([Unhealthy Days], [City Days])
+		formatString: 0.0%
+		lineageTag: 034d4e1f-2a6d-463e-a0ae-6b16af4f2d34
+
+	measure Cities = DISTINCTCOUNT('fact_city_day'[City])
+		formatString: #,##0
+		lineageTag: 4665cbfc-8b35-4e65-a1cf-6c7ff6a6284a
+
+	measure 'Peak AQI' = MAX('fact_city_day'[AQI])
+		formatString: #,##0
+		lineageTag: f7b8207b-0f40-4eb7-903b-594d389de91c
+
+	measure 'Good Days' = CALCULATE(COUNTROWS('fact_city_day'), 'fact_city_day'[AQI] <= 100)
+		formatString: #,##0
+		lineageTag: f48a163e-eed1-412b-87b2-19f666efb8a7
+
+	measure Stations = DISTINCTCOUNT('fact_station_day'[StationId])
+		formatString: #,##0
+		lineageTag: d506d372-33e9-47f2-a35a-fb23ac706282
+
+	column City
+		dataType: string
+		lineageTag: 36e363fd-371e-4ac4-b086-1f181dd0ba80
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 2100c328-ad2e-4669-9f84-a6fe61587026
+		summarizeBy: none
+		sourceColumn: State
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 49ac74ee-5064-4b1c-8c91-07c00269927e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PM2.5'
+		dataType: double
+		lineageTag: 14a3dcf4-1cf7-458e-89d0-d81d06a706e6
+		summarizeBy: sum
+		sourceColumn: PM2.5
+
+	column PM10
+		dataType: double
+		lineageTag: 796903d1-7a63-42eb-a913-42f130dfe637
+		summarizeBy: sum
+		sourceColumn: PM10
+
+	column NO
+		dataType: double
+		lineageTag: af0202c8-c707-4313-aaee-95b6def1eb5c
+		summarizeBy: sum
+		sourceColumn: NO
+
+	column NO2
+		dataType: double
+		lineageTag: 4ba4e889-42b6-4eb2-8172-058b6bf2240b
+		summarizeBy: sum
+		sourceColumn: NO2
+
+	column NOx
+		dataType: double
+		lineageTag: a3cdbb95-9ed4-4c6c-a6a4-536bfb3cd007
+		summarizeBy: sum
+		sourceColumn: NOx
+
+	column NH3
+		dataType: double
+		lineageTag: f156186c-1457-4f7d-a198-64caf57df50f
+		summarizeBy: sum
+		sourceColumn: NH3
+
+	column CO
+		dataType: double
+		lineageTag: cb9ece5b-72d1-4259-9ce4-993eab80c0a7
+		summarizeBy: sum
+		sourceColumn: CO
+
+	column SO2
+		dataType: double
+		lineageTag: e5a0655f-96b6-40c4-bc14-687666804d3c
+		summarizeBy: sum
+		sourceColumn: SO2
+
+	column O3
+		dataType: double
+		lineageTag: c26c2d16-88ef-471f-b5a2-1e80b1255576
+		summarizeBy: sum
+		sourceColumn: O3
+
+	column Benzene
+		dataType: double
+		lineageTag: f13bf872-0c79-4d35-b15b-dafcb6396552
+		summarizeBy: sum
+		sourceColumn: Benzene
+
+	column Toluene
+		dataType: double
+		lineageTag: 293f4fab-77ef-47a0-964a-63b8615a0dd6
+		summarizeBy: sum
+		sourceColumn: Toluene
+
+	column Xylene
+		dataType: double
+		lineageTag: 08e7f338-7ae8-4f6a-bd87-37a2bb83dd17
+		summarizeBy: sum
+		sourceColumn: Xylene
+
+	column AQI
+		dataType: double
+		lineageTag: b7ed195f-0209-42b4-a15e-5030d57f16d0
+		summarizeBy: sum
+		sourceColumn: AQI
+
+	column AQI_Category
+		dataType: string
+		lineageTag: 1bcc0d84-7730-436b-bc58-158ec45995e9
+		summarizeBy: none
+		sourceColumn: AQI_Category
+
+	column n_stations
+		dataType: int64
+		lineageTag: 21c3e155-9d93-40a4-8908-602fb502eaa9
+		summarizeBy: sum
+		sourceColumn: n_stations
+
+	partition fact_city_day = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mohit\OneDrive\Documents\bsc data scince\project\full data analysis\data\gold\fact_city_day.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"City", type text}, {"State", type text}, {"date", type date}, {"PM2.5", type number}, {"PM10", type number}, {"NO", type number}, {"NO2", type number}, {"NOx", type number}, {"NH3", type number}, {"CO", type number}, {"SO2", type number}, {"O3", type number}, {"Benzene", type number}, {"Toluene", type number}, {"Xylene", type number}, {"AQI", type number}, {"AQI_Category", type text}, {"n_stations", Int64.Type}})
+				in
+				    Typed
+

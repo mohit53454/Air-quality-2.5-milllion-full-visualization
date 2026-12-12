@@ -1,0 +1,5 @@
+model,MAE,RMSE
+persistence,13.63,22.41
+weekly naive,16.8,27.55
+HistGradientBoosting,12.46,19.36
+SARIMAX (Delhi only),85.75,

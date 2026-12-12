@@ -1,0 +1,74 @@
+table dim_city
+	lineageTag: af146364-18d0-4f5d-8407-f472694ad8bd
+
+	column City
+		dataType: string
+		isKey
+		lineageTag: 9d9fa66c-8fbe-4dc8-9bae-cdb7acb9951b
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: b0200476-431f-430b-a5f9-7c0426b6af1d
+		summarizeBy: none
+		sourceColumn: State
+
+	column n_stations
+		dataType: int64
+		lineageTag: 5cf7e999-9235-4108-a9ec-0e65ad55a14c
+		summarizeBy: sum
+		sourceColumn: n_stations
+
+	column first_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6978df80-c427-4494-807e-045ee97e0530
+		summarizeBy: none
+		sourceColumn: first_date
+
+		variation Variation
+			isDefault
+			relationship: b8382169-e0da-4699-8ac9-5c6eef0b0bbd
+			defaultHierarchy: LocalDateTable_50f7cbd9-0b32-4ee9-9cb8-0fa338032d7f.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8f7bcdba-00a9-4389-a897-cae401609573
+		summarizeBy: none
+		sourceColumn: last_date
+
+		variation Variation
+			isDefault
+			relationship: c24b2196-ef8b-4a48-99b9-83e8019b45d1
+			defaultHierarchy: LocalDateTable_d5ff6945-ac0d-485c-80e1-dbc6bfa7051b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column latitude
+		dataType: double
+		isHidden
+		lineageTag: 9139633a-cc76-4b32-8a01-b48b9728f065
+		summarizeBy: sum
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		isHidden
+		lineageTag: a4cd66b1-822e-4800-aeba-58bd77fe3abe
+		summarizeBy: sum
+		sourceColumn: longitude
+
+	partition dim_city = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mohit\OneDrive\Documents\bsc data scince\project\full data analysis\data\gold\dim_city.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"City", type text}, {"State", type text}, {"n_stations", Int64.Type}, {"first_date", type date}, {"last_date", type date}, {"latitude", type number}, {"longitude", type number}})
+				in
+				    Typed
+

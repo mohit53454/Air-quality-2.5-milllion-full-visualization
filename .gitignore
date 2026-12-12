@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+models/*.joblib
+data/raw/*.csv
+data/raw/*.zip
+data/bronze/
+data/silver/
+models/*.joblib

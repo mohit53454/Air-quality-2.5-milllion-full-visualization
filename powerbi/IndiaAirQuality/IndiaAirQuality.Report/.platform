@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "IndiaAirQuality"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "26d24e4d-a852-44dc-a910-cf18ab605a36"
+  }
+}
